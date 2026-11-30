@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codebackground}{RGB}{248,248,248}
+\definecolor{codecomment}{RGB}{40,125,40}
+\definecolor{codestring}{RGB}{180,40,40}
+\definecolor{codekeyword}{RGB}{30,70,170}
+
+\lstdefinestyle{python}{
+  language=Python,
+  backgroundcolor=\color{codebackground},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{codekeyword},
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  frame=single,
+  breaklines=true,
+  showstringspaces=false,
+  captionpos=b,
+  tabsize=4
+}
+
+\title{ResNet-18 Implementation for CIFAR-10}
+\author{Oliver Glover}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This document presents a custom ResNet-18 implementation in PyTorch.
+The network is designed for $32 \times 32$ CIFAR-10 images.
+
+\section{Residual Block}
+
+A residual block applies two convolutional layers and adds the shortcut
+connection:
+
+\[
+y = F\left(x + f(x)\right)
+\]
+
+The shortcut is a projection only when the number of channels or spatial
+dimensions changes.
+
+\section{PyTorch Implementation}
+
+\lstinputlisting[
+  style=python,
+  caption={Custom ResNet-18 implementation},
+  label={lst:resnet18}
+]{newResNet18.py}
+
+\end{document}

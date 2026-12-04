@@ -65,18 +65,34 @@ so the compression tools can locate the weight tensors easily.
 
 \paragraph{Normalisation inside the model.}
 Adversarial attacks bind each perturbation in pixel space, so the budget $\epsilon = 8/255$ is only meaningful if the imputs are raw values in $[0,1]$. 
-The standard deviation normalisation and per-channel mean are therefore applied as the first operation inside the forward pass. 
+The standard deviation normalisation and per-channel mean are therefore applied as the first operation inside the forward pass. I used stored buffers (\texttt{register\_buffer})
+so the constants are saved at checkpoints. The values I used are $\mu = (0.4914, 0.4822, 0.4465)$ and $\sigma = (0.2470, 0.2435, 0.2616)$ which I them recomputed over the training set to verify them. 
+Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with shape $(B,3,32,32)$.
 
   \subsection{Residual Blocks}
-  Talk about block components
+  Residual blocks work by adding its input back to its output, and are used to address the issue of gradients weakening as they pass through many layers. 
+  This is especially present in deep networks and makes them hard to optimise. Using these blocks means the layers only have to learn a correction to the input and not a complete transformation \cite{he2016}.
   \newline
-  A residual block applies two convolutional layers and adds the shortcut
-  connection:
+  A residual block computes:
   \[
-  y = F\left(x + f(x)\right)
+    y = \mathrm{ReLU}\bigl(\mathcal{F}(x) + S(x)\\bigr)
   \]
-  The shortcut is a projection only when the number of channels or spatial
-  dimensions changes.
+  $\mathcal{F}$ is the residual function and $S$ is the shortcut. The function is two $3 \times $3 convolutions, each are followed by batch normalisation with a ReLU between them:
+  \[
+    \mathcal{F}(x) = \mathrm{BN}\bigl(\mathrm{Conv}\bigl(\mathrm{ReLu}(\mathrm{BN}(\mathrm{Conv}(x)))\bigr)\bigr)
+  \]
+  The final ReLU is applied \textbf{after} the addition not before it.
+  \newline
+  \newline
+  The two terms can only be added if they have the same shape. When the block keeps the channel numbewr and spatial size, the shortcut is the identity ($S(x) = x$).
+  When the block changed the channel number or downsamples, the shortcut is a $1 \times $1 convolution is used with the same stride to change the channel count without mixing neighbouring pixels. 
+
+  \begin{itemize}
+    \item Only first convolution of a block uses the block's stride, the second always uses stride = $1$.
+    \item Both $3 \times 3$ convolutions use padding of $1$ so spatial size only changes through stride.
+    \item Convolutions followed by batch normalisation have \texttt{bias=False} because the batch normalisation layer has its own learnable shift, making bias redundant.
+  \end{itemize}
+  
 
   \subsection{ResNet-18}
   Talk about where blocks are used, other components.

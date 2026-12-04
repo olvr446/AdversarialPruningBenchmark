@@ -1,6 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1796413562.42851 "/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex" "newResNet18.pdf" "newResNet18" 1796413562.7679 0
-  "/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex" 1796413562.18324 3975 c41f98d2358819cd3ebad3ec9eb9b65e ""
+["pdflatex"] 1796423603.04144 "/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex" "newResNet18.pdf" "newResNet18" 1796423603.31973 0
+  "/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex" 1796423602.84727 5709 7a08e8af779e829c09c5016154ebc887 ""
+  "/Users/oliver/Library/texlive/2026basic/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk" 1796423414.3092 12644 39f348b14331cc75d6a141c6e057face ""
+  "/usr/local/texlive/2026basic/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1136768653 1536 02c06700a42be0f5a28664c7273f82e7 ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
@@ -22,6 +24,7 @@
   "/usr/local/texlive/2026basic/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm" 1136768653 768 1321e9409b4137d6fb428ac9dc956269 ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1248133631 34811 78b52f49e893bcba91bd7581cdc144c0 ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb" 1248133631 32080 340ef9bf63678554ee606688e7b5339d ""
+  "/usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb" 1248133631 26057 fad158094905eaf20f4ae3782af0c45c ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
@@ -58,9 +61,9 @@
   "/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1796069348 79187 e3f5941707347d15c1721f52279213a2 ""
   "/usr/local/texlive/2026basic/texmf-var/web2c/pdftex/pdflatex.fmt" 1796069339 2966196 90b2471ae9bda0422a6b2947b0b0adb2 ""
   "/usr/local/texlive/2026basic/texmf.cnf" 1772405582 628 bbc09d6d38872d53c11bb48dc9b14e88 ""
-  "newResNet18.aux" 1796413562.72852 1871 ce4956fc5ee2b6c118552ac0b4276c2f "pdflatex"
+  "newResNet18.aux" 1796423603.27628 1889 48333d39bc66b1fe1e3e689545e53aed "pdflatex"
   "newResNet18.py" 1796221135.84601 2943 d50c8d39f5d9a27f047daa2db6415a9f ""
-  "newResNet18.tex" 1796413562.18324 3975 c41f98d2358819cd3ebad3ec9eb9b65e ""
+  "newResNet18.tex" 1796423602.84727 5709 7a08e8af779e829c09c5016154ebc887 ""
   (generated)
   "newResNet18.aux"
   "newResNet18.fls"

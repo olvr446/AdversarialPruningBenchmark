@@ -5,3 +5,7 @@ Baseline Resnet Model
 Why use Resnet-18 on CIFAR-10?
     Madry et al: madry2018
     Piras et al: piras2025
+
+Residual Blocks:
+    Residual block: he2016
+    

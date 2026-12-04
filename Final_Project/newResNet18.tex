@@ -25,37 +25,57 @@
   tabsize=4
 }
 
-\title{ResNet-18 Implementation for CIFAR-10}
+\title{Adversary Attacks against Edge AI Models and their Mitigations}
 \author{Oliver Glover}
 \date{\today}
 
 \begin{document}
-
 \maketitle
 
 \section{Introduction}
+This document presents research into how compressing Edge AI models affects their resilience to Adversarial Attacks,
+and what mitigation strategies we can employ to try to negate this. It uses a custom ResNet-18 model implemented in PyTorch, 
+designed for $32 \times 32$ CIFAR-10 images.
+\newline
+The custom ResNet-18 model is used as a baseline, which we then apply three compression techniques to, those being Pruning,
+Distillation and Quantisation.
 
-This document presents a custom ResNet-18 implementation in PyTorch.
-The network is designed for $32 \times 32$ CIFAR-10 images.
+\section{References}
+References go here:
 
-\section{Residual Block}
+\section{Baseline ResNet-18 Model}
+Talk about model design overall
 
-A residual block applies two convolutional layers and adds the shortcut
-connection:
+  \subsection{Residual Blocks}
+  Talk about block components
+  \newline
+  A residual block applies two convolutional layers and adds the shortcut
+  connection:
+  \[
+  y = F\left(x + f(x)\right)
+  \]
+  The shortcut is a projection only when the number of channels or spatial
+  dimensions changes.
 
-\[
-y = F\left(x + f(x)\right)
-\]
+  \subsection{ResNet-18}
+  Talk about where blocks are used, other components.
+  Include diagram
+    \subsubsection{PyTorch Implementation}
+    \lstinputlisting[
+      style=python,
+      caption={Custom ResNet-18 implementation},
+      label={lst:resnet18}
+    ]{newResNet18.py}
 
-The shortcut is a projection only when the number of channels or spatial
-dimensions changes.
+  \subsection{Model Evaluation}
+  Talk about model evaluation strategies and implementations
 
-\section{PyTorch Implementation}
+  \subsection{Model Training}
+  Talk about model training strategies
 
-\lstinputlisting[
-  style=python,
-  caption={Custom ResNet-18 implementation},
-  label={lst:resnet18}
-]{newResNet18.py}
+  \subsection{Attacks}
+    \subsubsection{FGSM}
+    \subsubsection{PGD}
+    \subsubsection{Adversarial}
 
 \end{document}

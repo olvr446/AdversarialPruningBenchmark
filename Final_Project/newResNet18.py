@@ -8,7 +8,6 @@ import torchvision.transforms as T
 # from torchvision import transforms
 # import time
 # import datetime
-# import os
 
 class Block(nn.Module):
     def __init__(self, inChannel, outChannel, stride=1):

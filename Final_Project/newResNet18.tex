@@ -3,6 +3,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
 
 \definecolor{codebackground}{RGB}{248,248,248}
 \definecolor{codecomment}{RGB}{40,125,40}
@@ -44,7 +46,26 @@ Distillation and Quantisation.
 References go here:
 
 \section{Baseline ResNet-18 Model}
-Talk about model design overall
+The baseline model is a Resnet-18 \cite{he2016} model trained on the CIFAR-10 \cite{krizhevsky2009} dataset, which is made
+up of 60,000 $32 \times $32 images split into 10 classes, 50,000 for training and 10,000 for testing.
+
+\paragraph{Why use Resnet-18 on CIFAR-10?}
+For robust classification, we need more model capacity than standard classification Madry et al.\ \cite{madry2018}, 
+as a robust decision boundary must seperate whole $\ell_\infty$-balls around the data points,
+and not just the points themselves. So we must pick a model that is big enough to learn a robust classifier,
+but small enough to allow for repeated training and compression later on. Resnet-18 fits this criteria, as it has roughly
+11.2M parameters. It is also the chosen architecture for the adversarial pruning benchmark of Piras et al.\ \cite{piras2025},
+so our results can be verified with theirs. The choice of CIFAR-10 as the dataset was based on feasibility, as adversarial training
+costs more then standard.
+
+\paragraph{Why implement from scratch?}
+I decided to implement the neural network from scratch as I need full control over its layers. This is because the three compression
+methods I'm implementing later will each modify the layers differently. I only used standard \texttt{nn.Conv2d}, \texttt{nn.BatchNorm2d} and \texttt{nn.Linear} layers,
+so the compression tools can locate the weight tensors easily.
+
+\paragraph{Normalisation inside the model.}
+Adversarial attacks bind each perturbation in pixel space, so the budget $\epsilon = 8/255$ is only meaningful if the imputs are raw values in $[0,1]$. 
+The standard deviation normalisation and per-channel mean are therefore applied as the first operation inside the forward pass. 
 
   \subsection{Residual Blocks}
   Talk about block components

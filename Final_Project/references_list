@@ -1,0 +1,7 @@
+Baseline Resnet Model
+    Resnet-18: he2016
+    CIFAR-10: krizhevsky2009
+
+Why use Resnet-18 on CIFAR-10?
+    Madry et al: madry2018
+    Piras et al: piras2025

@@ -42,9 +42,6 @@ designed for $32 \times 32$ CIFAR-10 images.
 The custom ResNet-18 model is used as a baseline, which we then apply three compression techniques to, those being Pruning,
 Distillation and Quantisation.
 
-\section{References}
-References go here:
-
 \section{Baseline ResNet-18 Model}
 The baseline model is a Resnet-18 \cite{he2016} model trained on the CIFAR-10 \cite{krizhevsky2009} dataset, which is made
 up of 60,000 $32 \times $32 images split into 10 classes, 50,000 for training and 10,000 for testing.
@@ -95,18 +92,62 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
   
 
   \subsection{ResNet-18}
-  Talk about where blocks are used, other components.
-  Include diagram
-    \subsubsection{PyTorch Implementation}
+  The network begins with a stem, followed by four stages of two residual blocks each, then a classification head (Table~\ref{tab:arch}). CIFAR-10 images are $32 \times 32$, 
+  so the stem is a single $3 \times 3$ convolution with \texttt{stride-1}. Using larger dimensions or a higher stride would shrink the image too early.
+  \newline
+  In each stage, the first block downsamples and increases the channel count. The second block keeps the shape unchanged. The head applies global average pooling, reducing each $4 \times 4$ feature map to a single value.
+  Finally, it flattens the result and applies a linear layer that outputs 10 logits (class scores).
+
+  \begin{table}[h]
+    \centering
+    \begin{tabular}{lccc}
+      \toprule
+      Stage & Output channels & Spatial size & Blocks \\
+      \midrule
+      Stem (conv + BN + ReLU) & 64 & $32 \times 32$ & --- \\
+      Stage 1 & 64 & $32\times32$ & 2 \\
+      Stage 2 & 128 & $16\times16$ & 2 \\
+      Stage 3 & 256 & $8\times8$ & 2 \\
+      Stage 4 & 512 & $4\times4$ & 2 \\
+      Pooling + linear & 10 & --- & --- \\
+      \bottomrule
+    \end{tabular}
+    \caption{Layout of the custom ResNet-18.}
+    \label{tab:arch}
+  \end{table}
+
+  \textit{add architecture diagram}
+
+    \subsubsection{PyTorch Implemtation}
+    Listing~\ref{lst:resnet18} shows the implementation of the ResNet-18 model. The \texttt{Block} class implements the residual block, and the helper function \texttt{makeStage} builds each stage from two blocks. 
+    \newline
+    Testing:
+    \begin{itemize}
+      \item Forward pass on a random batch with shape $(8,3,32,32)$, which produced an output with shape $(8,10)$. 
+      \item Checked the models trainble parameter count $(11,173,962)$, which matches the expected count for a ResNet-18 model on CIFAR.
+    \end{itemize}
+
     \lstinputlisting[
-      style=python,
-      caption={Custom ResNet-18 implementation},
-      label={lst:resnet18}
+      style = python,
+      caption = {ResNet-18 Implemtation},
+      label = {lst:resnet18}
     ]{newResNet18.py}
 
   \subsection{Model Evaluation}
-  Talk about model evaluation strategies and implementations
-
+  Model wuality is measured by top1-accuracy: percentage of images in which the highest logit class matches the true label. The function iterates over a data loader, and keeps a count of correct predictions and images seen.
+  It then returns the ratio between those as a percentage. It's necessary to keep track of images seen, so the results stay correct when evaluating on smaller subsets (for faster testing purposes).
+  \newline
+  \newline
+  Two PyTorch settings are needed for different jobs. We use \texttt{model.eval()} switches layer behaviour so that batch normalisation uses stored running stats, not the stats of the current batch. 
+  So a given image always recieves the same prediction regardless of the other images in the batch. We wrap the forward pass in \texttt{torch.no\_grad()} to stop PyTorch from saving the gradients. 
+  This saves memory and means no backpropogation is needed.
+  \newline
+  \newline
+  I verified the function by calling it twice in a row on the same model. I got an identical accuracy of 40.92\% both times (accuracy still relatively low as debug set is very small, 2000 images and model only trained on 5 epochs).
+  This confirms the model is not in training mode. 
+  \newline
+  \newline
+  \textit{Throughout the rest of the report, \textbf{clean accuracy} refers to accuracy on unmodified test images, \textbf{robust accuracy} refers to adversarially perturbed images}.
   \subsection{Model Training}
   Talk about model training strategies
 

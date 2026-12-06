@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.30)  4 DEC 2026 22:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.30)  6 DEC 2026 00:20
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -248,31 +248,45 @@ LaTeX Font Info:    ... okay on input line 34.
 \everyMPtoPDFconversion=\toks26
 )
 
-LaTeX Warning: Citation `he2016' on page 1 undefined on input line 49.
+LaTeX Warning: Citation `he2016' on page 1 undefined on input line 46.
 
 
-LaTeX Warning: Citation `krizhevsky2009' on page 1 undefined on input line 49.
+LaTeX Warning: Citation `krizhevsky2009' on page 1 undefined on input line 46.
 
 
-LaTeX Warning: Citation `madry2018' on page 1 undefined on input line 53.
+LaTeX Warning: Citation `madry2018' on page 1 undefined on input line 50.
 
 
-LaTeX Warning: Citation `piras2025' on page 1 undefined on input line 57.
+LaTeX Warning: Citation `piras2025' on page 1 undefined on input line 54.
+
+
+LaTeX Warning: Citation `he2016' on page 1 undefined on input line 71.
 
 [1
 
 {/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-
-LaTeX Warning: Citation `he2016' on page 2 undefined on input line 74.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 83--89
+Underfull \hbox (badness 10000) in paragraph at lines 80--86
 
  []
 
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/listings/lstlang1.sty
+[2] (/usr/local/texlive/2026basic/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
-) (./newResNet18.py [2] [3]) [4] (./newResNet18.aux)
+) (./newResNet18.py [3] [4])
+Underfull \hbox (badness 10000) in paragraph at lines 137--151
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 137--151
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 137--151
+
+ []
+
+[5] (./newResNet18.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -283,18 +297,18 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 4630 strings out of 469006
- 65895 string characters out of 5454812
- 888051 words of memory out of 5000000
- 33318 multiletter control sequences out of 15000+600000
- 634635 words of font info for 65 fonts, out of 8000000 for 9000
+ 4637 strings out of 469006
+ 66010 string characters out of 5454812
+ 958856 words of memory out of 5000000
+ 33323 multiletter control sequences out of 15000+600000
+ 635340 words of font info for 67 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 57i,6n,65p,330b,1975s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </Users/oliver/Library/texlive/2026basic/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on newResNet18.pdf (4 pages, 160973 bytes).
+ 57i,9n,65p,336b,1975s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </Users/oliver/Library/texlive/2026basic/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
+Output written on newResNet18.pdf (5 pages, 187943 bytes).
 PDF statistics:
- 82 PDF objects out of 1000 (max. 8388607)
- 50 compressed objects within 1 object stream
+ 95 PDF objects out of 1000 (max. 8388607)
+ 58 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 

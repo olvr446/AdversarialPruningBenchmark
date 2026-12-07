@@ -4,6 +4,7 @@
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{booktabs}
 
 \definecolor{codebackground}{RGB}{248,248,248}
@@ -96,7 +97,7 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
   so the stem is a single $3 \times 3$ convolution with \texttt{stride-1}. Using larger dimensions or a higher stride would shrink the image too early.
   \newline
   In each stage, the first block downsamples and increases the channel count. The second block keeps the shape unchanged. The head applies global average pooling, reducing each $4 \times 4$ feature map to a single value.
-  Finally, it flattens the result and applies a linear layer that outputs 10 logits (class scores).
+  Finally, it flattens the result and appleis a linear layer that outputs 10 logits (class scores).
 
   \begin{table}[h]
     \centering
@@ -116,7 +117,7 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
     \label{tab:arch}
   \end{table}
 
-  \textit{add architecture diagram}
+  \texttt{\color{red}Add architecture diagram}
 
     \subsubsection{PyTorch Implemtation}
     Listing~\ref{lst:resnet18} shows the implementation of the ResNet-18 model. The \texttt{Block} class implements the residual block, and the helper function \texttt{makeStage} builds each stage from two blocks. 
@@ -134,8 +135,8 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
     ]{newResNet18.py}
 
   \subsection{Model Evaluation}
-  Model wuality is measured by top1-accuracy: percentage of images in which the highest logit class matches the true label. The function iterates over a data loader, and keeps a count of correct predictions and images seen.
-  It then returns the ratio between those as a percentage. It's necessary to keep track of images seen, so the results stay correct when evaluating on smaller subsets (for faster testing purposes).
+  Model quality is measured by top-1 accuracy: the percentage of images for which the highest-logit class matches the true label. The evaluation function iterates over a data loader and counts both correct predictions and images seen. 
+  It then returns the percentage of correct predictions. Tracking the number of images seen ensures that the result remains correct when evaluating smaller subsets for faster testing.
   \newline
   \newline
   Two PyTorch settings are needed for different jobs. We use \texttt{model.eval()} switches layer behaviour so that batch normalisation uses stored running stats, not the stats of the current batch. 
@@ -149,10 +150,48 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
   \newline
   \textit{Throughout the rest of the report, \textbf{clean accuracy} refers to accuracy on unmodified test images, \textbf{robust accuracy} refers to adversarially perturbed images}.
   \subsection{Model Training}
-  Talk about model training strategies
+  The model is trained with cross-entropy loss, which converts logits to probabilities and penalises low probability on the true class, and optimised with SGD. SGD uses \texttt{momentum=0.9} to smooth the updates, 
+  and a weight decay of $5 \times 10^{-4}$ to discourage overfitting by shrinking the weights slightly on every step. Each training step consists of:
+  \begin{enumerate}
+    \item Forward pass
+    \item Loss computation
+    \item Clearing previous gradients (PyTorch accumulates them by default)
+    \item Backpropogation
+    \item Updating weights
+  \end{enumerate}
+
+  Training images are altered with a random $32 \times 32$ crop and a random horizontal flip. This ensures that in each epoch, the network sees a slightly different version of each image. Test images are not augmented.
+  The model already normalises the pixels, so no added normalisation is needed.
+  \newline
+  \newline
+  \texttt{\color{red}Replace with the full training run: epochs, learning rate schedule, final clean accuracy, and the hardware used}
 
   \subsection{Attacks}
+  The threat model I decided to use is a white-box attacker constrained to $\ell_\infty$-bounded perturbations. Each image pixel $x \in [0,1]^d$ can only be changed by at most $\epsilon$ (set to $8/255$ or about $0.031$).
+  This is the standard bdget used by Madry et al.\ \cite{madry2018} and Piras et al.\ \cite{piras2025} so to compare results. 
+  \newline
+  \newline
+  Following Madry et al., model robustness is framed as a saddle-point problem:
+  \[
+  \min_\theta \; \mathbb{E}_{(x,y)\sim\mathcal{D}} \Bigl[ \max_{\|\delta\|_\infty \le \epsilon} \mathcal{L}(\theta, x+\delta, y) \Bigr].
+  \]
+  The attack is the inner maximisation part, which finds the perturbation $\delta$ that causes the biggest increase in loss. The adversarial training is the outer minimisation, which finds the weights $\theta$ that keep the worst-case loss small. 
+  \newline
+  Therefore, attacks are gradient ascent on the input with the weights held fixed. Whereas training is gradient descent on the weights.
     \subsubsection{FGSM}
+    One way of solving the inner maximisation problem is FGSM \cite{goodfellow2015}. It's a one-step attack that linearises the loss around the input:
+    \[
+    x_{\mathrm{adv}} = \mathrm{clip}_{[0,1]}\bigl(x + \epsilon\cdot\mathrm{sign}(\nabla_x \mathcal{L}(\theta, x, y))\bigr).
+    \]
+    The gradient here shows the direction that increases loss quickest in pixel space. Under constraints, the best step for linear approximation of loss moves every pixel by $\epsilon$ in the direction of the gradient sign.
+    Hence why the gradients sign is used instead of the gradneit itself. Finally, the results are clamped so all pixel values remain within $[0,1]$.
+    \newline
+    \newline
+    To compute the gradient of loss with respect to the input, \texttt{torch.autograd.grad} is used, which directly returns the gradient but does not populate the gradients of every weight in the model. The model is placed in \texttt{.eval()} mode during the attack,
+    so that batch normalisation behaves as it would if the model were deployed. The original image batch is unmodified because the pertuebed image is built out of place, and is detatched from the computation graph before it's returned. 
+    \newline
+    \newline
+    \texttt{\color{red} Add FGSM code with testing for loss and accuracy compared to normal model}
     \subsubsection{PGD}
     \subsubsection{Adversarial}
 

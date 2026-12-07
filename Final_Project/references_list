@@ -8,4 +8,9 @@ Why use Resnet-18 on CIFAR-10?
 
 Residual Blocks:
     Residual block: he2016
-    
+
+Attacks:
+    epsilon: madry2018, piras2025
+
+FGSM:
+    FGSM: goodfellow2015

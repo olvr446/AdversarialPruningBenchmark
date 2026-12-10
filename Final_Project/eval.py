@@ -19,9 +19,12 @@ model = ResNet18().to(device)
 # print((preds == labels).sum())
 # print((preds == labels).sum().item())
 
-x = torch.randn(4, 3, 32, 32).to(device)
-out = model(x)
-print(out.requires_grad)          # predict
-with torch.no_grad():
-    out = model(x)
-print(out.requires_grad)          # predict
+# x = torch.randn(4, 3, 32, 32).to(device)
+# out = model(x)
+# print(out.requires_grad)          # predict
+# with torch.no_grad():
+#     out = model(x)
+# print(out.requires_grad)          # predict
+delta = torch.tensor([-0.20, 0.01, 0.50])
+eps = 0.1
+print(delta.clamp(-eps, eps))   # predict

@@ -27,10 +27,10 @@ def basic_train(model, loader, device):
         loss_tracker = 0
         num_batches = len(loader)
         model.train()
-        for inputs, labels in loader:
-            inputs = inputs.to(device)
+        for images, labels in loader:
+            images = images.to(device)
             labels = labels.to(device)
-            output = model(inputs)
+            output = model(images)
             loss = criterion(output, labels)
             loss_tracker += loss.item()
             opt.zero_grad()
@@ -44,31 +44,50 @@ def evaluate(model, loader, device):
     correct_pred_count = 0
     total_img_count = 0
     with torch.no_grad():
-        for inputs, labels in loader:
-            inputs = inputs.to(device)
+        for images, labels in loader:
+            images = images.to(device)
             labels = labels.to(device)
-            output = model(inputs)
+            output = model(images)
             predictions = output.argmax(dim=1)
-            total_img_count += len(inputs)
+            total_img_count += len(images)
             correct_pred_count += (predictions == labels).sum().item()
     accuracy_pct = (correct_pred_count / total_img_count) * 100
     return accuracy_pct
 
-def fgsm_attack(model, inputs, labels, eps):
+def fgsm_attack(model, images, labels, eps):
     model.eval()
-    inpts = inputs.detach().requires_grad_(True)
-    output = model(inpts)
+    imgs = images.detach().requires_grad_(True)
+    output = model(imgs)
 
     loss = criterion(output, labels)
-    g, = torch.autograd.grad(loss, inpts)
-    inpts_step = inputs + torch.sign(g) * eps
-    inpts_adv = inpts_step.clamp(0.0, 1.0)
+    g, = torch.autograd.grad(loss, imgs)
+    imgs_step = images + torch.sign(g) * eps
+    imgs_adv = imgs_step.clamp(0.0, 1.0)
 
     model.train()
-    return inpts_adv.detach()
+    return imgs_adv.detach()
 
-def pgd_attack(model, inputs, labels, eps, alpha, steps):
-    delta = torch.tensor([-eps, eps])
+def pgd_attack(model, images, labels, eps, alpha, steps):
+    is_training = model.training
+    if is_training:
+        model.eval()
+    delta_orig = torch.empty_like(images).uniform_(-eps, eps)
+    imgs_clamped = (images + delta_orig).clamp(0.0, 1.0)
+    delta = imgs_clamped - images
+    for i in range(steps):
+        delta.requires_grad_(True)
+        output = model(images + delta)
+
+        loss = criterion(output, labels)
+        g, = torch.autograd.grad(loss, delta)
+        delta_step = delta + torch.sign(g) * alpha
+        delta_adv = delta_step.clamp(-eps, eps)
+        imgs_clamped = torch.clamp(images + delta_adv, 0.0, 1.0).detach()
+        delta = imgs_clamped - images
+    if is_training:
+        model.train()
+    return images + delta
+
 
 
 basic_train(model, small_loader, device)

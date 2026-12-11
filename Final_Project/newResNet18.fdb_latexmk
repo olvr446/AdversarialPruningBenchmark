@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796665484.89893 "/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex" "newResNet18.pdf" "newResNet18" 1796665485.18181 0
-  "/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex" 1796665484.68183 12042 37bd4c0fe4e383a04e81624efe21e8e9 ""
+["pdflatex"] 1797033422.6775 "/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex" "newResNet18.pdf" "newResNet18" 1797033423.06025 0
+  "/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex" 1797033422.37646 14751 fa1a411118e375c376313de9a7f74255 ""
   "/Users/oliver/Library/texlive/2026basic/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk" 1796423414.3092 12644 39f348b14331cc75d6a141c6e057face ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1136768653 1536 02c06700a42be0f5a28664c7273f82e7 ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -77,9 +77,9 @@
   "/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1796069348 79187 e3f5941707347d15c1721f52279213a2 ""
   "/usr/local/texlive/2026basic/texmf-var/web2c/pdftex/pdflatex.fmt" 1796069339 2966196 90b2471ae9bda0422a6b2947b0b0adb2 ""
   "/usr/local/texlive/2026basic/texmf.cnf" 1772405582 628 bbc09d6d38872d53c11bb48dc9b14e88 ""
-  "newResNet18.aux" 1796665485.12596 2022 30b32511c7dd8947d7170677badc2d89 "pdflatex"
+  "newResNet18.aux" 1797033422.99952 2167 0fd11595b47089108c6e96f7d428abcd "pdflatex"
   "newResNet18.py" 1796221135.84601 2943 d50c8d39f5d9a27f047daa2db6415a9f ""
-  "newResNet18.tex" 1796665484.68183 12042 37bd4c0fe4e383a04e81624efe21e8e9 ""
+  "newResNet18.tex" 1797033422.37646 14751 fa1a411118e375c376313de9a7f74255 ""
   (generated)
   "newResNet18.aux"
   "newResNet18.fls"

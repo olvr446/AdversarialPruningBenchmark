@@ -13,9 +13,11 @@ test_compose = T.Compose(test_list)
 train_set = torchvision.datasets.CIFAR10("./my_datadir/CIFAR10", train=True, transform=train_compose, download=False)
 test_set = torchvision.datasets.CIFAR10("./my_datadir/CIFAR10", train=False, transform=test_compose, download=False)
 small_set = Subset(train_set, range(2000))
+small_test_set = Subset(test_set, range(2000))
 train_loader = DataLoader(train_set, batch_size=128, shuffle=True)
 test_loader = DataLoader(test_set, batch_size=128, shuffle=False)
 small_loader = DataLoader(small_set, batch_size=128, shuffle=True)
+small_test_loader = DataLoader(small_test_set, batch_size=128, shuffle=False)
 
 device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 model = ResNet18().to(device)
@@ -36,8 +38,27 @@ def basic_train(model, loader, device):
             opt.zero_grad()
             loss.backward()
             opt.step()
-        acc = evaluate(model, loader, device)
+        acc = evaluate(model, small_test_loader, device)
         print(epoch, loss_tracker/num_batches, acc)
+
+def adversarial_train(model, loader, device):
+    for epoch in range(5):
+        loss_tracker = 0
+        num_batches = len(loader)
+        model.train()
+        for images, labels in loader:
+            images = images.to(device)
+            labels = labels.to(device)
+            images_adv = pgd_attack(model, images, labels, 8/255, 2/255, 7)
+            output = model(images_adv)
+            loss = criterion(output, labels)
+            loss_tracker += loss.item()
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+        acc = evaluate(model, small_test_loader, device)
+        print(epoch, loss_tracker/num_batches, acc)
+    
 
 def evaluate(model, loader, device):
     model.eval()
@@ -48,6 +69,22 @@ def evaluate(model, loader, device):
             images = images.to(device)
             labels = labels.to(device)
             output = model(images)
+            predictions = output.argmax(dim=1)
+            total_img_count += len(images)
+            correct_pred_count += (predictions == labels).sum().item()
+    accuracy_pct = (correct_pred_count / total_img_count) * 100
+    return accuracy_pct
+
+def robust_evaluate(model, loader, device, eps, alpha, steps):
+    model.eval()
+    correct_pred_count = 0
+    total_img_count = 0
+    for images, labels in loader:
+        images = images.to(device)
+        labels = labels.to(device)
+        adv_images =  pgd_attack(model, images, labels, eps, alpha, steps)
+        with torch.no_grad():
+            output = model(adv_images)
             predictions = output.argmax(dim=1)
             total_img_count += len(images)
             correct_pred_count += (predictions == labels).sum().item()
@@ -88,9 +125,16 @@ def pgd_attack(model, images, labels, eps, alpha, steps):
         model.train()
     return images + delta
 
-
-
 basic_train(model, small_loader, device)
+# print(evaluate(model, small_test_loader, device))
+# print(robust_evaluate(model, small_test_loader, device, 8/255, 2/255, 7))
+print(robust_evaluate(model, small_test_loader, device, 8/255, 2/255, 20))
+
+adversarial_train(model, small_loader, device)
+
+# print(evaluate(model, small_test_loader, device))
+print(robust_evaluate(model, small_test_loader, device, 8/255, 2/255, 20))
+
 
 
 

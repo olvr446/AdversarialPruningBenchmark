@@ -91,7 +91,6 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
     \item Convolutions followed by batch normalisation have \texttt{bias=False} because the batch normalisation layer has its own learnable shift, making bias redundant.
   \end{itemize}
   
-
   \subsection{ResNet-18}
   The network begins with a stem, followed by four stages of two residual blocks each, then a classification head (Table~\ref{tab:arch}). CIFAR-10 images are $32 \times 32$, 
   so the stem is a single $3 \times 3$ convolution with \texttt{stride-1}. Using larger dimensions or a higher stride would shrink the image too early.
@@ -145,10 +144,16 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
   \newline
   \newline
   I verified the function by calling it twice in a row on the same model. I got an identical accuracy of 40.92\% both times (accuracy still relatively low as debug set is very small, 2000 images and model only trained on 5 epochs).
-  This confirms the model is not in training mode. 
+  This confirms the model is not in training mode.
+
+    \subsubsection{Robust Evaluation}
+    A second evaluation method is required for adversarial testing. This follows the same principles as base evaluation described above, except now the images are put through an adversarial attack (PGD) before being fed to the model.
+    In the base evaluation, we wrapped the entire forward pass in \texttt{torch.no\_grad()}. However we cannot do the same for robust evaluation, as the attack needs gradients to be saved. 
+    To account for this, we only wrap everything after the attack. 
   \newline
   \newline
   \textit{Throughout the rest of the report, \textbf{clean accuracy} refers to accuracy on unmodified test images, \textbf{robust accuracy} refers to adversarially perturbed images}.
+
   \subsection{Model Training}
   The model is trained with cross-entropy loss, which converts logits to probabilities and penalises low probability on the true class, and optimised with SGD. SGD uses \texttt{momentum=0.9} to smooth the updates, 
   and a weight decay of $5 \times 10^{-4}$ to discourage overfitting by shrinking the weights slightly on every step. Each training step consists of:
@@ -159,9 +164,12 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
     \item Backpropogation
     \item Updating weights
   \end{enumerate}
-
   Training images are altered with a random $32 \times 32$ crop and a random horizontal flip. This ensures that in each epoch, the network sees a slightly different version of each image. Test images are not augmented.
   The model already normalises the pixels, so no added normalisation is needed.
+
+  \subsubsection{Adversarial Training}
+  Adversarial training follows the same principles as basic training shown above, except the images used in the forward pass first undergo an adversarial attack (PGD). We opt to use a lower number of steps in the attack during training, as attacks run on every batch and every epoch, so cost matters most. 
+  During evaluation, the attack only runs once, so more steps are required to maximise strength. 
   \newline
   \newline
   \texttt{\color{red}Replace with the full training run: epochs, learning rate schedule, final clean accuracy, and the hardware used}
@@ -178,13 +186,14 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
   The attack is the inner maximisation part, which finds the perturbation $\delta$ that causes the biggest increase in loss. The adversarial training is the outer minimisation, which finds the weights $\theta$ that keep the worst-case loss small. 
   \newline
   Therefore, attacks are gradient ascent on the input with the weights held fixed. Whereas training is gradient descent on the weights.
+
     \subsubsection{FGSM}
     One way of solving the inner maximisation problem is FGSM \cite{goodfellow2015}. It's a one-step attack that linearises the loss around the input:
     \[
     x_{\mathrm{adv}} = \mathrm{clip}_{[0,1]}\bigl(x + \epsilon\cdot\mathrm{sign}(\nabla_x \mathcal{L}(\theta, x, y))\bigr).
     \]
     The gradient here shows the direction that increases loss quickest in pixel space. Under constraints, the best step for linear approximation of loss moves every pixel by $\epsilon$ in the direction of the gradient sign.
-    Hence why the gradients sign is used instead of the gradneit itself. Finally, the results are clamped so all pixel values remain within $[0,1]$.
+    Hence why the gradients sign is used instead of the gradient itself. Finally, the results are clamped so all pixel values remain within $[0,1]$.
     \newline
     \newline
     To compute the gradient of loss with respect to the input, \texttt{torch.autograd.grad} is used, which directly returns the gradient but does not populate the gradients of every weight in the model. The model is placed in \texttt{.eval()} mode during the attack,
@@ -192,7 +201,24 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
     \newline
     \newline
     \texttt{\color{red} Add FGSM code with testing for loss and accuracy compared to normal model}
+    
     \subsubsection{PGD}
-    \subsubsection{Adversarial}
+    Another method for solving inner maximisation is Projected Gradient Descent (PGD), which is essentially a multi-step version of an FGSM attack. It is also the standard method for large-scale constrained optimization Madry et al.\ \cite{madry2018}.
+    In PGD, we find the perturbation $\delta$, that makes the loss as large as possible for the input of \texttt{image + $\delta$}. It follows the notation written in the Madry paper:
+    \[
+    \max_{\delta \in \mathcal{S}} L(\theta, x+\delta, y)
+    \]
+    In the paper, S is the set of perturbations where every pixel changes by at most $\epsilon$.
+    \newline
+    The perturbation has the same shape as the original clean batch of images, so there will be one change per pixel per channel. It is added to the images to create the adversarial versions the model uses.
+    \newline
+    \newline
+    The attack never directly modifies the images, it instead searches over $\delta$ with the constraint that no pixel changes by more than $\epsilon$ at once. In every PGD step, the value of $\delta$ is carried over, so is always being nudged in the direction that increases loss.
+    The value of $\delta$ needs to be re-derived every time, because after doing \texttt{image + $\delta$}, the adversarial image pixel values must be constrained between [0,1]. This can have an effect on how much $\delta$ actually changed the value of a pixel
+    \newline
+    For example, if pixel value = 0.98 and $\delta$ = 0.03, then \texttt{pixel value + delta = 1.01} which is outside [0,1].
+    Constraining it to [0,1] makes the value \texttt{1.0}, which means the pixel only moved by 0.02, not 0.03 as $\delta$ suggests. Hence, $\delta$ must be updated by doing \texttt{$\delta$ = constrained image - original image}
+
+
 
 \end{document}

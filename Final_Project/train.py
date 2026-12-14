@@ -20,12 +20,13 @@ small_loader = DataLoader(small_set, batch_size=128, shuffle=True)
 small_test_loader = DataLoader(small_test_set, batch_size=128, shuffle=False)
 
 device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
-model = ResNet18().to(device)
-criterion = nn.CrossEntropyLoss()
-opt = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9, weight_decay=5e-4)
+torch.manual_seed(0)
+base_model = ResNet18().to(device)
+torch.manual_seed(0)
+adv_model = ResNet18().to(device)
 
-def basic_train(model, loader, device):
-    for epoch in range(5):
+def basic_train(model, loader, device, criterion, opt, epochs):
+    for epoch in range(epochs):
         loss_tracker = 0
         num_batches = len(loader)
         model.train()
@@ -41,15 +42,15 @@ def basic_train(model, loader, device):
         acc = evaluate(model, small_test_loader, device)
         print(epoch, loss_tracker/num_batches, acc)
 
-def adversarial_train(model, loader, device):
-    for epoch in range(5):
+def adversarial_train(model, loader, device, criterion, opt, epochs, eps, alpha, steps):
+    for epoch in range(epochs):
         loss_tracker = 0
         num_batches = len(loader)
         model.train()
         for images, labels in loader:
             images = images.to(device)
             labels = labels.to(device)
-            images_adv = pgd_attack(model, images, labels, 8/255, 2/255, 7)
+            images_adv = pgd_attack(model, nn.CrossEntropyLoss(), images, labels, eps, alpha, steps)
             output = model(images_adv)
             loss = criterion(output, labels)
             loss_tracker += loss.item()
@@ -82,7 +83,7 @@ def robust_evaluate(model, loader, device, eps, alpha, steps):
     for images, labels in loader:
         images = images.to(device)
         labels = labels.to(device)
-        adv_images =  pgd_attack(model, images, labels, eps, alpha, steps)
+        adv_images = pgd_attack(model, nn.CrossEntropyLoss(), images, labels, eps, alpha, steps)
         with torch.no_grad():
             output = model(adv_images)
             predictions = output.argmax(dim=1)
@@ -91,20 +92,21 @@ def robust_evaluate(model, loader, device, eps, alpha, steps):
     accuracy_pct = (correct_pred_count / total_img_count) * 100
     return accuracy_pct
 
-def fgsm_attack(model, images, labels, eps):
-    model.eval()
+def fgsm_attack(model, criterion, images, labels, eps):
+    is_training = model.training
+    if is_training:
+        model.eval()
     imgs = images.detach().requires_grad_(True)
     output = model(imgs)
-
     loss = criterion(output, labels)
     g, = torch.autograd.grad(loss, imgs)
     imgs_step = images + torch.sign(g) * eps
     imgs_adv = imgs_step.clamp(0.0, 1.0)
-
-    model.train()
+    if is_training:
+        model.train()
     return imgs_adv.detach()
 
-def pgd_attack(model, images, labels, eps, alpha, steps):
+def pgd_attack(model, criterion, images, labels, eps, alpha, steps):
     is_training = model.training
     if is_training:
         model.eval()
@@ -114,7 +116,6 @@ def pgd_attack(model, images, labels, eps, alpha, steps):
     for i in range(steps):
         delta.requires_grad_(True)
         output = model(images + delta)
-
         loss = criterion(output, labels)
         g, = torch.autograd.grad(loss, delta)
         delta_step = delta + torch.sign(g) * alpha
@@ -125,15 +126,20 @@ def pgd_attack(model, images, labels, eps, alpha, steps):
         model.train()
     return images + delta
 
-basic_train(model, small_loader, device)
-# print(evaluate(model, small_test_loader, device))
-# print(robust_evaluate(model, small_test_loader, device, 8/255, 2/255, 7))
-print(robust_evaluate(model, small_test_loader, device, 8/255, 2/255, 20))
+if __name__ == "__main__":
+    base_opt = torch.optim.SGD(base_model.parameters(), lr=0.01, momentum=0.9, weight_decay=5e-4)
+    adv_opt = torch.optim.SGD(adv_model.parameters(), lr=0.01, momentum=0.9, weight_decay=5e-4)
 
-adversarial_train(model, small_loader, device)
+    base_path = "saves/base_save.pt"
+    adv_path = "saves/adv_save.pt"
 
-# print(evaluate(model, small_test_loader, device))
-print(robust_evaluate(model, small_test_loader, device, 8/255, 2/255, 20))
+    basic_train(base_model, small_loader, device, nn.CrossEntropyLoss(), base_opt, 5)
+    torch.save(base_model.state_dict(), base_path)
+    print(robust_evaluate(base_model, small_test_loader, device, 8/255, 2/255, 20))
+
+    adversarial_train(adv_model, small_loader, device, nn.CrossEntropyLoss(), adv_opt, 5, 8/255, 2/255, 7)
+    torch.save(adv_model.state_dict(), adv_path)
+    print(robust_evaluate(adv_model, small_test_loader, device, 8/255, 2/255, 20))
 
 
 

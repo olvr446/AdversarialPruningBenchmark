@@ -36,7 +36,7 @@
 \maketitle
 
 \section{Introduction}
-This document presents research into how compressing Edge AI models affects their resilience to Adversarial Attacks,
+his document presents research into how compressing Edge AI models affects their resilience to Adversarial Attacks,
 and what mitigation strategies we can employ to try to negate this. It uses a custom ResNet-18 model implemented in PyTorch, 
 designed for $32 \times 32$ CIFAR-10 images.
 \newline
@@ -131,7 +131,7 @@ Each is stored with shape $(1,3,1,1)$ so that it broadcasts across a batch with 
       style = python,
       caption = {ResNet-18 Implemtation},
       label = {lst:resnet18}
-    ]{newResNet18.py}
+    ]{../newResNet18.py}
 
   \subsection{Model Evaluation}
   Model quality is measured by top-1 accuracy: the percentage of images for which the highest-logit class matches the true label. The evaluation function iterates over a data loader and counts both correct predictions and images seen. 

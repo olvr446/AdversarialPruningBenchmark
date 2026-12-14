@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.30)  11 DEC 2026 23:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.30)  14 DEC 2026 19:10
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex
-(/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/newResNet18.tex
+**/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/Report/newResNet18.tex
+(/Users/oliver/DissertationProject/AdversarialPruningBenchmark/Final_Project/Report/newResNet18.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/article.cls
@@ -288,7 +288,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 81--87
 
 [2] (/usr/local/texlive/2026basic/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
-) (./newResNet18.py [3] [4])
+) (../newResNet18.py [3] [4])
 Underfull \hbox (badness 10000) in paragraph at lines 137--148
 
  []
@@ -356,15 +356,15 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 5166 strings out of 469006
- 72238 string characters out of 5454812
- 959472 words of memory out of 5000000
+ 5167 strings out of 469006
+ 72275 string characters out of 5454812
+ 959481 words of memory out of 5000000
  33835 multiletter control sequences out of 15000+600000
  636983 words of font info for 75 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 57i,9n,65p,418b,1975s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,9n,65p,425b,1975s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/oliver/Library/texlive/2026basic/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on newResNet18.pdf (7 pages, 228892 bytes).
+Output written on newResNet18.pdf (7 pages, 229081 bytes).
 PDF statistics:
  123 PDF objects out of 1000 (max. 8388607)
  76 compressed objects within 1 object stream

@@ -1,13 +1,6 @@
 import torch
 from torch import nn
 import torch.nn.functional as F
-import torchvision
-import torchvision.transforms as T
-# from torchvision.datasets import MNIST
-# from torch.utils.data import DataLoader
-# from torchvision import transforms
-# import time
-# import datetime
 
 class Block(nn.Module):
     def __init__(self, inChannel, outChannel, stride=1):

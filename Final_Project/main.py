@@ -5,7 +5,7 @@ from data import get_loaders
 from newResNet18 import ResNet18
 from train import basic_train, adversarial_train
 from evaluations import robust_evaluate
-from prune import get_prunable
+from prune import lwm_prune
 
 if __name__ == "__main__":
     device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
@@ -21,7 +21,7 @@ if __name__ == "__main__":
     base_path = "final_project/saves/base_save.pt"
     adv_path = "final_project/saves/adv_save.pt"
 
-    params = get_prunable(base_model)
+    lwm_prune(adv_model, 0.9)
 
     # basic_train(base_model, train_loader, test_loader, device, nn.CrossEntropyLoss(), base_opt, 5)
     # torch.save(base_model.state_dict(), base_path)

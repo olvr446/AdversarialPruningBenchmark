@@ -16,6 +16,16 @@ def lwm_prune(model, scores):
         pruning_method = prune.L1Unstructured,
         amount = scores
     )
+def lamp_scores(weight):
+    w = weight.detach().flatten()
+    w_2 = torch.square(w)
+    sorted, indeces = torch.sort(w_2, descending=False)
+    denominator = torch.flip(torch.cumsum(torch.flip(sorted, [0]), dim = 0), [0])
+    sorted_scores = sorted / denominator
+    ordered_sorted_scores = sorted_scores.gather(0, indeces.argsort(0))
+    final_scores = torch.reshape(ordered_sorted_scores, weight.shape)
+    return final_scores
+
 def sparsity(model):
     print(
         "Sparsity in stage1.weight: {:.2f}%".format(

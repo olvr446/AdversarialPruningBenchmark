@@ -9,12 +9,12 @@ def get_prunable(model, exclude = ("stem", "final")):
             param_list.append((module, "weight"))
     return param_list 
 
-def lwm_prune(model, scores):
+def lwm_prune(model, amount):
     params = get_prunable(model)
     prune.global_unstructured(
         params,
         pruning_method = prune.L1Unstructured,
-        amount = scores
+        amount = amount
     )
 def lamp_scores(weight):
     w = weight.detach().flatten()
@@ -25,6 +25,19 @@ def lamp_scores(weight):
     ordered_sorted_scores = sorted_scores.gather(0, indeces.argsort(0))
     final_scores = torch.reshape(ordered_sorted_scores, weight.shape)
     return final_scores
+
+def lamp_prune(model, amount):
+    params = get_prunable(model)
+    pairs = {}
+    for module, name in params:
+        pairs[(module, name)] = lamp_scores(module.weight)
+
+    prune.global_unstructured(
+        params, 
+        pruning_method = prune.L1Unstructured,
+        importance_scores = pairs,
+        amount = amount
+    )
 
 def sparsity(model):
     print(

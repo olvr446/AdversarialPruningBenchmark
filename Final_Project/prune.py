@@ -40,27 +40,14 @@ def lamp_prune(model, amount):
     )
 
 def sparsity(model):
-    print(
-        "Sparsity in stage1.weight: {:.2f}%".format(
-            float(torch.sum(model.stage1.weight == 0)) * 100.
-            / float(model.stage1.weight.nelement())
-        )
-    )
-    print(
-        "Sparsity in stage2.weight: {:.2f}%".format(
-            float(torch.sum(model.stage2.weight == 0)) * 100.
-            / float(model.stage2.weight.nelement())
-        )
-    )
-    print(
-        "Sparsity in stage3.weight: {:.2f}%".format(
-            float(torch.sum(model.stage3.weight == 0)) * 100.
-            / float(model.stage3.weight.nelement())
-        )
-    )
-    print(
-        "Sparsity in stage4.weight: {:.2f}%".format(
-            float(torch.sum(model.stage4.weight == 0)) * 100.
-            / float(model.stage4.weight.nelement())
-        )
-    )
+    total_zeros = 0
+    total_weights = 0
+    for name, module in model.named_modules():
+        if (isinstance(module, (nn.Conv2d, nn.Linear))) and not any(x in name for x in ("stem", "final")):
+            zeros = (module.weight == 0).sum().item()
+            total = module.weight.numel()
+            print(name, zeros/total *100)
+
+            total_zeros += zeros
+            total_weights += total
+    print("Global Sparsity: ", (total_zeros/total_weights * 100))
